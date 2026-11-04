@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentación - Aramis Espinoza</title>
+    <!-- CSS de Swiper (para los estilos del carrusel) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Encabezado / Presentación principal -->
+    <header>
+        <h1>Aramis Espinoza</h1>
+        <p>Desarrollador Web / Desarrollador de videojuegos</p>
+        <button id="theme-toggle">🌙 Modo Oscuro</button>
+    </header>
+
+    <!-- Sección Sobre Mí -->
+    <section id="sobre-mi">
+        <h2>Sobre mí</h2>
+        <p>Soy un desarrollador web, programador técnico y desarrollador de videojuegos.</p>
+    </section>
+
+    <!-- SECCIÓN DEL CARRUSEL -->
+    <section id="galeria">
+        <h2>Mi Galería / Proyectos</h2>
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <!-- Diapositiva 1: Imagen -->
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/600/350?random=1" alt="Proyecto 1">
+                </div>
+                <!-- Diapositiva 2: Imagen -->
+                <div class="swiper-slide">
+                    <img src="https://picsum.photos/600/350?random=2" alt="Proyecto 2">
+                </div>
+                <!-- Diapositiva 3: Video Local o Remoto -->
+                <div class="swiper-slide">
+                    <video controls playsinline>
+                        <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                        Tu navegador no soporta videos HTML5.
+                    </video>
+                </div>
+            </div>
+            <!-- Controles de navegación y paginación -->
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Sección de Habilidades -->
+    <section id="habilidades">
+        <h2>Mis Habilidades</h2>
+        <ul>
+            <li>HTML5 & CSS3</li>
+            <li>JavaScript</li>
+            <li>Programación C#</li>
+            <li>Diseño 3D</li>
+        </ul>
+    </section>
+
+    <!-- Sección de Contacto -->
+    <section id="contacto">
+        <h2>Contacto</h2>
+        <p>Puedes encontrarme o escribirme en:</p>
+        <p>Email: <a href="mailto:AramisEspinozaPerez@hotmail.com">AramisEspinozaPerez@hotmail.com</a></p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 ElPalacioNegro. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- VINCULACIÓN DE JAVASCRIPT (SIEMPRE AL FINAL DEL BODY) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
