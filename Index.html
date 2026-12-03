@@ -63,10 +63,48 @@
     </section>
 
     <!-- Sección de Contacto -->
+<!-- Sección de Contacto / Cotización -->
     <section id="contacto">
-        <h2>Contacto</h2>
-        <p>Puedes encontrarme o escribirme en:</p>
-        <p>Email: <a href="mailto:AramisEspinozaPerez@hotmail.com">AramisEspinozaPerez@hotmail.com</a></p>
+        <h2>Solicitar un Proyecto</h2>
+        <p>Cuéntame qué necesitas y me pondré en contacto contigo por WhatsApp o correo.</p>
+
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="7887dbd2-19a4-400f-bfd4-8e5ba774c8f9">
+            <input type="hidden" name="subject" value="Nuevo cliente potencial - Portafolio Web">
+            
+            <!-- Protección anti-spam invisible (Honeypot) -->
+            <input type="checkbox" name="botcheck" style="display: none;">
+
+            <div class="form-group">
+                <label for="nombre">Tu Nombre:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Mendoza" required maxlength="60">
+            </div>
+
+            <div class="form-group">
+                <label for="whatsapp">Tu WhatsApp (con lada):</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. +52 55 1234 5678" required maxlength="20" pattern="[0-9+\s\-()]{8,20}">
+            </div>
+
+            <div class="form-group">
+                <label for="servicio">Servicio de interés:</label>
+                <select id="servicio" name="servicio" required>
+                    <option value="" disabled selected>Selecciona una opción...</option>
+                    <option value="Desarrollo Web">Desarrollo de Página Web</option>
+                    <option value="Desarrollo de Videojuegos">Desarrollo de Videojuegos</option>
+                    <option value="Programación Técnica / C#">Programación Técnica / C#</option>
+                    <option value="Diseño 3D">Diseño 3D</option>
+                    <option value="Otro proyecto">Otro tipo de proyecto</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="mensaje">Detalles del proyecto (opcional):</label>
+                <textarea id="mensaje" name="mensaje" rows="3" placeholder="Describe brevemente tu idea..." maxlength="500"></textarea>
+            </div>
+
+            <button type="submit" id="submit-btn">Enviar Solicitud</button>
+            <p id="form-status" class="status-msg"></p>
+        </form>
     </section>
 
     <footer>
