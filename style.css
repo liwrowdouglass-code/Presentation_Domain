@@ -35,11 +35,13 @@ body.dark-theme {
 /* =========================================================
    2. CONFIGURACIÓN BASE Y TIPOGRAFÍA
    ========================================================= */
-* {
+*, *::before, *::after {
     box-sizing: border-box;
 }
 
-html {
+html, body {
+    overflow-x: hidden;
+    width: 100%;
     scroll-behavior: smooth;
 }
 
@@ -83,7 +85,8 @@ header p {
     color: #cbd5e1;
 }
 
-#theme-toggle {
+#theme-toggle,
+#lang-toggle {
     background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
     color: #ffffff;
@@ -97,7 +100,8 @@ header p {
     transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
-#theme-toggle:hover {
+#theme-toggle:hover,
+#lang-toggle:hover {
     border-color: var(--accent);
     background: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
@@ -107,11 +111,11 @@ header p {
    4. CUADRÍCULA RESPONSIVA (1 COLUMNA MÓVIL / 2 COLUMNAS PC)
    ========================================================= */
 .bento-grid {
-    max-width: 1020px; /* Aprovecha pantallas de computadora */
+    max-width: 1020px;
     width: 92%;
     margin: -1.8rem auto 2rem;
     display: grid;
-    grid-template-columns: 1fr; /* Celular: 1 columna */
+    grid-template-columns: minmax(0, 1fr); /* Evita desbordamiento en celular */
     gap: 1.5rem;
     position: relative;
     z-index: 2;
@@ -120,7 +124,7 @@ header p {
 /* En tablets y computadoras (>= 820px): 2 columnas */
 @media (min-width: 820px) {
     .bento-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.75rem;
     }
 
@@ -131,13 +135,21 @@ header p {
 }
 
 section {
+    min-width: 0; /* Permite que Swiper se encoja al ancho del celular */
+    max-width: 100%;
     background: var(--bg-card);
-    padding: 2rem;
+    padding: 1.5rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-card);
-    margin: 0; /* El espaciado ahora lo controla el gap del grid */
+    margin: 0;
     transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+@media (min-width: 820px) {
+    section {
+        padding: 2rem;
+    }
 }
 
 section h2 {
@@ -157,6 +169,7 @@ section h2::before {
     height: 1.25em;
     background-color: var(--accent);
     border-radius: 4px;
+    flex-shrink: 0;
 }
 
 section p {
@@ -199,6 +212,7 @@ section p {
    ========================================================= */
 .swiper {
     width: 100%;
+    max-width: 100%;
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border-color);
@@ -216,7 +230,7 @@ section p {
 @media (min-width: 820px) {
     .swiper-slide img,
     .swiper-slide video {
-        height: 420px; /* Mayor presencia visual en computadora */
+        height: 420px;
     }
 }
 
@@ -258,13 +272,14 @@ section p {
    ========================================================= */
 .form-row {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
 }
 
 @media (min-width: 680px) {
     .form-row {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
     }
 }
 
@@ -272,6 +287,7 @@ section p {
     margin-bottom: 1.15rem;
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .form-group label {
@@ -284,6 +300,8 @@ section p {
 .form-group input,
 .form-group select,
 .form-group textarea {
+    width: 100%;
+    max-width: 100%;
     padding: 12px 14px;
     border: 1px solid var(--border-color);
     border-radius: var(--radius-md);
@@ -318,7 +336,7 @@ section p {
 }
 
 body.dark-theme #submit-btn {
-    color: #071A1D; /* Contraste nítido sobre el botón ámbar */
+    color: #071A1D;
 }
 
 #submit-btn:hover {
