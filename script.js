@@ -66,3 +66,53 @@ if (contactForm) {
         }
     });
 }
+
+const translations = {
+    es: {
+        subtitle: "Desarrollador Web / Desarrollador de videojuegos",
+        about_title: "Sobre mí",
+        about_text: "Soy un desarrollador web, programador técnico y desarrollador de videojuegos.",
+        skills_title: "Mis Habilidades",
+        gallery_title: "Mi Galería / Proyectos",
+        contact_title: "Solicitar un Proyecto",
+        contact_desc: "Cuéntame qué necesitas y me pondré en contacto contigo por WhatsApp o correo.",
+        btn_send: "Enviar Solicitud"
+    },
+    en: {
+        subtitle: "Web Developer / Game Developer",
+        about_title: "About Me",
+        about_text: "I am a web developer, technical programmer, and video game developer.",
+        skills_title: "My Skills",
+        gallery_title: "My Gallery / Projects",
+        contact_title: "Request a Project",
+        contact_desc: "Tell me what you need and I will get back to you via WhatsApp or email.",
+        btn_send: "Send Request"
+    }
+};
+
+// Detectar idioma del navegador del visitante (si empieza con 'en', usa inglés; si no, español)
+let currentLang = navigator.language.toLowerCase().startsWith('en') ? 'en' : 'es';
+const langToggleBtn = document.getElementById('lang-toggle');
+
+function applyLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+            el.textContent = translations[lang][key];
+        }
+    });
+    document.documentElement.lang = lang;
+    if (langToggleBtn) {
+        langToggleBtn.textContent = lang === 'es' ? '🌐 EN' : '🌐 ES';
+    }
+}
+
+if (langToggleBtn) {
+    langToggleBtn.addEventListener('click', () => {
+        currentLang = currentLang === 'es' ? 'en' : 'es';
+        applyLanguage(currentLang);
+    });
+}
+
+// Aplicar al cargar la página
+applyLanguage(currentLang);
