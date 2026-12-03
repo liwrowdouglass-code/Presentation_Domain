@@ -17,9 +17,11 @@
     <!-- Encabezado / Presentación principal -->
     <header>
         <h1>Aramis Espinoza</h1>
-        <p>Web Developer / Videogame developer</p>
-        <button id="theme-toggle">🌙 Modo Oscuro</button>
-        <button id="lang-toggle">🌐 EN</button>
+        <p data-i18n="subtitle">Desarrollador Web / Desarrollador de videojuegos</p>
+        <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+            <button id="theme-toggle">🌙 Modo Oscuro</button>
+            <button id="lang-toggle">🌐 EN</button>
+        </div>
     </header>
 
     <!-- CONTENEDOR PRINCIPAL EN CUADRÍCULA (2 COLUMNAS EN PC) -->
@@ -27,24 +29,24 @@
 
         <!-- Sección Sobre Mí (Columna Izquierda en PC) -->
         <section id="sobre-mi">
-            <h2>About me</h2>
-            <p>Soy un desarrollador web, programador técnico y desarrollador de videojuegos.</p>
+            <h2 data-i18n="about_title">Sobre mí</h2>
+            <p data-i18n="about_text">Soy un desarrollador web, programador técnico y desarrollador de videojuegos.</p>
         </section>
 
         <!-- Sección de Habilidades (Columna Derecha en PC) -->
         <section id="habilidades">
-            <h2>Mis Habilidades</h2>
+            <h2 data-i18n="skills_title">Mis Habilidades</h2>
             <ul>
                 <li>HTML5 & CSS3</li>
                 <li>JavaScript</li>
-                <li>Programación C#</li>
-                <li>Diseño 3D</li>
+                <li data-i18n="skill_csharp">Programación C#</li>
+                <li data-i18n="skill_3d">Diseño 3D</li>
             </ul>
         </section>
 
         <!-- SECCIÓN DEL CARRUSEL (Ancho Completo en PC) -->
         <section id="galeria" class="span-full">
-            <h2>Mi Galería / Proyectos</h2>
+            <h2 data-i18n="gallery_title">Mi Galería / Proyectos</h2>
             <div class="swiper mySwiper">
                 <div class="swiper-wrapper">
                     <!-- Diapositiva 1: Imagen -->
@@ -72,8 +74,8 @@
 
         <!-- Sección de Contacto / Cotización (Ancho Completo en PC) -->
         <section id="contacto" class="span-full">
-            <h2>Solicitar un Proyecto</h2>
-            <p>Cuéntame qué necesitas y me pondré en contacto contigo por WhatsApp o correo.</p>
+            <h2 data-i18n="contact_title">Solicitar un Proyecto</h2>
+            <p data-i18n="contact_desc">Cuéntame qué necesitas y me pondré en contacto contigo por WhatsApp o correo.</p>
 
             <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
                 <input type="hidden" name="access_key" value="7887dbd2-19a4-400f-bfd4-8e5ba774c8f9">
@@ -84,34 +86,34 @@
 
                 <div class="form-row">
                     <div class="form-group">
-                        <label for="nombre">Tu Nombre:</label>
-                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Mendoza" required maxlength="60">
+                        <label for="nombre" data-i18n="label_name">Tu Nombre:</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. Carlos Mendoza" data-i18n-placeholder="ph_name" required maxlength="60">
                     </div>
 
                     <div class="form-group">
-                        <label for="whatsapp">Tu WhatsApp (con lada):</label>
-                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. +52 55 1234 5678" required maxlength="20" pattern="[0-9+\s\-()]{8,20}">
+                        <label for="whatsapp" data-i18n="label_whatsapp">Tu WhatsApp (con lada):</label>
+                        <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. +52 55 1234 5678" data-i18n-placeholder="ph_whatsapp" required maxlength="20" pattern="[0-9+\s\-()]{8,20}">
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="servicio">Servicio de interés:</label>
+                    <label for="servicio" data-i18n="label_service">Servicio de interés:</label>
                     <select id="servicio" name="servicio" required>
-                        <option value="" disabled selected>Selecciona una opción...</option>
-                        <option value="Desarrollo Web">Desarrollo de Página Web</option>
-                        <option value="Desarrollo de Videojuegos">Desarrollo de Videojuegos</option>
-                        <option value="Programación Técnica / C#">Programación Técnica / C#</option>
-                        <option value="Diseño 3D">Diseño 3D</option>
-                        <option value="Otro proyecto">Otro tipo de proyecto</option>
+                        <option value="" disabled selected data-i18n="opt_default">Selecciona una opción...</option>
+                        <option value="Desarrollo Web" data-i18n="opt_web">Desarrollo de Página Web</option>
+                        <option value="Desarrollo de Videojuegos" data-i18n="opt_games">Desarrollo de Videojuegos</option>
+                        <option value="Programación Técnica / C#" data-i18n="opt_csharp">Programación Técnica / C#</option>
+                        <option value="Diseño 3D" data-i18n="opt_3d">Diseño 3D</option>
+                        <option value="Otro proyecto" data-i18n="opt_other">Otro tipo de proyecto</option>
                     </select>
                 </div>
 
                 <div class="form-group">
-                    <label for="mensaje">Detalles del proyecto (opcional):</label>
-                    <textarea id="mensaje" name="mensaje" rows="3" placeholder="Describe brevemente tu idea..." maxlength="500"></textarea>
+                    <label for="mensaje" data-i18n="label_details">Detalles del proyecto (opcional):</label>
+                    <textarea id="mensaje" name="mensaje" rows="3" placeholder="Describe brevemente tu idea..." data-i18n-placeholder="ph_details" maxlength="500"></textarea>
                 </div>
 
-                <button type="submit" id="submit-btn">Enviar Solicitud</button>
+                <button type="submit" id="submit-btn" data-i18n="btn_send">Enviar Solicitud</button>
                 <p id="form-status" class="status-msg"></p>
             </form>
         </section>
@@ -119,7 +121,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2026 ElPalacioNegro. Todos los derechos reservados.</p>
+        <p data-i18n="footer_text">&copy; 2026 ElPalacioNegro. Todos los derechos reservados.</p>
     </footer>
 
     <!-- VINCULACIÓN DE JAVASCRIPT (SIEMPRE AL FINAL DEL BODY) -->
