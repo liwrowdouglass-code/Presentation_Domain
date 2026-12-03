@@ -1,6 +1,5 @@
 /* =========================================================
-   1. VARIABLES CSS (PALETA CENTRALIZADA CLARO / OSCURO)
-   Cambia estos colores para rediseñar toda tu web al instante
+   1. VARIABLES CSS (PALETA CLARA Y NOCTURNA ÁMBAR)
    ========================================================= */
 :root {
     --bg-body: #f8fafc;
@@ -8,32 +7,33 @@
     --bg-input: #f1f5f9;
     --text-main: #0f172a;
     --text-muted: #475569;
-    --accent: #2563eb;       /* Azul vibrante principal */
+    --accent: #2563eb;
     --accent-hover: #1d4ed8;
     --accent-glow: rgba(37, 99, 235, 0.15);
     --border-color: #e2e8f0;
     --header-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-    --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -6px rgba(15, 23, 42, 0.04);
+    --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
     --radius-lg: 16px;
     --radius-md: 10px;
 }
 
+/* Modo Oscuro inspirado en Lantern River (Verde noche + Ámbar cálido) */
 body.dark-theme {
-    --bg-body: #090d16;
-    --bg-card: #111827;
-    --bg-input: #1f2937;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --accent: #38bdf8;       /* Cian luminoso en modo oscuro */
-    --accent-hover: #0ea5e9;
-    --accent-glow: rgba(56, 189, 248, 0.18);
-    --border-color: #1e293b;
-    --header-bg: linear-gradient(135deg, #020617 0%, #0f172a 100%);
-    --shadow-card: 0 12px 30px -5px rgba(0, 0, 0, 0.5);
+    --bg-body: #071A1D;
+    --bg-card: #0C2428;
+    --bg-input: #123236;
+    --text-main: #F2F6F5;
+    --text-muted: #9eb3b6;
+    --accent: #FFB300;
+    --accent-hover: #FF8F00;
+    --accent-glow: rgba(255, 179, 0, 0.22);
+    --border-color: rgba(255, 179, 0, 0.24);
+    --header-bg: linear-gradient(135deg, #041012 0%, #0C2428 100%);
+    --shadow-card: 0 16px 35px -10px rgba(0, 0, 0, 0.65);
 }
 
 /* =========================================================
-   2. CONFIGURACIÓN GENERAL Y TIPOGRAFÍA
+   2. CONFIGURACIÓN BASE Y TIPOGRAFÍA
    ========================================================= */
 * {
     box-sizing: border-box;
@@ -60,74 +60,84 @@ h1, h2, h3 {
 }
 
 /* =========================================================
-   3. ENCABEZADO (HERO SECTION)
+   3. ENCABEZADO (HERO)
    ========================================================= */
 header {
     background: var(--header-bg);
     color: #ffffff;
     text-align: center;
-    padding: 3.5rem 1.25rem 4rem;
-    position: relative;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 3.5rem 1.25rem 4.2rem;
+    border-bottom: 1px solid var(--border-color);
 }
 
 header h1 {
     margin: 0;
-    font-size: clamp(1.9rem, 5vw, 2.6rem);
+    font-size: clamp(2rem, 5vw, 2.8rem);
     font-weight: 800;
-    background: linear-gradient(to right, #ffffff, #cbd5e1);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
 }
 
 header p {
     margin: 0.6rem auto 1.4rem;
-    max-width: 520px;
+    max-width: 560px;
     font-size: 1.05rem;
     color: #cbd5e1;
-    font-weight: 400;
 }
 
 #theme-toggle {
-    background: rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(8px);
     color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.22);
     padding: 9px 18px;
     border-radius: 999px;
     cursor: pointer;
     font-family: inherit;
     font-size: 0.9rem;
     font-weight: 600;
-    transition: transform 0.2s ease, background-color 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.2s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 #theme-toggle:hover {
-    background: rgba(255, 255, 255, 0.2);
     border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.15);
     transform: translateY(-2px);
 }
 
 /* =========================================================
-   4. TARJETAS DE SECCIÓN PRINCIPALES
+   4. CUADRÍCULA RESPONSIVA (1 COLUMNA MÓVIL / 2 COLUMNAS PC)
    ========================================================= */
-section {
-    max-width: 680px;
+.bento-grid {
+    max-width: 1020px; /* Aprovecha pantallas de computadora */
     width: 92%;
-    margin: 1.75rem auto;
+    margin: -1.8rem auto 2rem;
+    display: grid;
+    grid-template-columns: 1fr; /* Celular: 1 columna */
+    gap: 1.5rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* En tablets y computadoras (>= 820px): 2 columnas */
+@media (min-width: 820px) {
+    .bento-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.75rem;
+    }
+
+    /* Las secciones con .span-full ocupan ambas columnas */
+    .span-full {
+        grid-column: 1 / -1;
+    }
+}
+
+section {
     background: var(--bg-card);
     padding: 2rem;
     border-radius: var(--radius-lg);
     border: 1px solid var(--border-color);
     box-shadow: var(--shadow-card);
-    transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-}
-
-/* Efecto superpuesto elegante en la primera tarjeta */
-section:first-of-type {
-    margin-top: -1.75rem;
-    position: relative;
-    z-index: 2;
+    margin: 0; /* El espaciado ahora lo controla el gap del grid */
+    transition: background-color 0.35s ease, border-color 0.35s ease;
 }
 
 section h2 {
@@ -155,7 +165,7 @@ section p {
 }
 
 /* =========================================================
-   5. LISTA DE HABILIDADES (ESTILO ETIQUETAS / PILLS MODERNAS)
+   5. HABILIDADES (ETIQUETAS MODERNAS)
    ========================================================= */
 #habilidades ul {
     list-style: none;
@@ -185,20 +195,13 @@ section p {
 }
 
 /* =========================================================
-   6. CARRUSEL SWIPER RESPONSIVO
+   6. CARRUSEL SWIPER (ANCHO COMPLETO EN PC)
    ========================================================= */
 .swiper {
     width: 100%;
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--border-color);
-    background: #000;
-}
-
-.swiper-slide {
-    display: flex;
-    justify-content: center;
-    align-items: center;
     background: #000;
 }
 
@@ -210,21 +213,20 @@ section p {
     display: block;
 }
 
-/* Mayor altura en pantallas de computadora/tablet */
-@media (min-width: 640px) {
+@media (min-width: 820px) {
     .swiper-slide img,
     .swiper-slide video {
-        height: 360px;
+        height: 420px; /* Mayor presencia visual en computadora */
     }
 }
 
 .swiper-button-next,
 .swiper-button-prev {
     color: #ffffff;
-    background: rgba(15, 23, 42, 0.55);
+    background: rgba(7, 26, 29, 0.65);
     backdrop-filter: blur(4px);
-    width: 38px;
-    height: 38px;
+    width: 40px;
+    height: 40px;
     border-radius: 50%;
     transition: background-color 0.2s ease;
 }
@@ -238,6 +240,7 @@ section p {
 .swiper-button-next:hover,
 .swiper-button-prev:hover {
     background: var(--accent);
+    color: #071A1D;
 }
 
 .swiper-pagination-bullet {
@@ -251,8 +254,20 @@ section p {
 }
 
 /* =========================================================
-   7. FORMULARIO DE CONTACTO / COTIZACIÓN
+   7. FORMULARIO DE CONTACTO (2 COLUMNAS EN PC)
    ========================================================= */
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media (min-width: 680px) {
+    .form-row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 .form-group {
     margin-bottom: 1.15rem;
     display: flex;
@@ -303,7 +318,7 @@ section p {
 }
 
 body.dark-theme #submit-btn {
-    color: #090d16; /* Alto contraste sobre azul cian brillante */
+    color: #071A1D; /* Contraste nítido sobre el botón ámbar */
 }
 
 #submit-btn:hover {
@@ -330,7 +345,7 @@ body.dark-theme #submit-btn {
    ========================================================= */
 footer {
     text-align: center;
-    padding: 2rem 1rem 2.5rem;
+    padding: 1.5rem 1rem 2.5rem;
     font-size: 0.85rem;
     color: var(--text-muted);
 }
